@@ -154,7 +154,7 @@ function loadSkills() {
     const file = path.join(SKILLS_DIR, dir, 'SKILL.md');
     if (!fs.existsSync(file)) continue;
     const src = fs.readFileSync(file, 'utf8');
-    const m = src.match(/^---\n([\s\S]*?)\n---/);
+    const m = src.match(/^---[ \t]*\r?\n([\s\S]*?)\r?\n---/);
     if (!m) continue;
     const name = (m[1].match(/^name:\s*(.+)$/m) || [])[1];
     const description = (m[1].match(/^description:\s*(.+)$/m) || [])[1];
